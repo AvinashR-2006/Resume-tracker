@@ -460,21 +460,37 @@ function ProfileTab({ state, refresh }) {
               ))}
             </div>
           </section>
-          <section className="space-y-3">
-            {(analysis.top_action_items || []).map((item) => (
-              const border = item.priority === "high" ? "border-red-400/60" : item.priority === "medium" ? "border-warning/60" : "border-streak/60";
-              return (
-                <div key={item.task} className={`glass rounded-panel border ${border} p-4`}>
-                  <div className="font-semibold">{item.task}</div>
-                  <div className="mt-2 text-sm capitalize text-slate-300">{item.category} • {item.priority} priority</div>
-                  <button onClick={async () => {
-                    await api("/resume/analysis/action-item", { method: "POST", body: JSON.stringify(item) });
-                    refresh();
-                  }} className="mt-4 rounded-2xl bg-brand px-4 py-3 text-sm font-semibold">+ Add as Task</button>
-                </div>
-              );
-            })}
-          </section>
+            <section className="space-y-3">
+              {(analysis.top_action_items || []).map((item) => {
+                const border =
+                  item.priority === "high"
+                    ? "border-red-400/60"
+                    : item.priority === "medium"
+                    ? "border-warning/60"
+                    : "border-streak/60";
+
+                return (
+                  <div key={item.task} className={`glass rounded-panel border ${border} p-4`}>
+                    <div className="font-semibold">{item.task}</div>
+                    <div className="mt-2 text-sm capitalize text-slate-300">
+                      {item.category} • {item.priority} priority
+                    </div>
+                    <button
+                      onClick={async () => {
+                        await api("/resume/analysis/action-item", {
+                          method: "POST",
+                          body: JSON.stringify(item),
+                        });
+                        refresh();
+                      }}
+                      className="mt-4 rounded-2xl bg-brand px-4 py-3 text-sm font-semibold"
+                    >
+                      + Add as Task
+                    </button>
+                  </div>
+                );
+              })}
+            </section>
         </>
       )}
     </div>
