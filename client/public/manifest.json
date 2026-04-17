@@ -1,0 +1,17 @@
+{
+  "name": "ResumeRun",
+  "short_name": "ResumeRun",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F1120",
+  "theme_color": "#534AB7",
+  "description": "AI-powered daily placement prep tracker for CSE students.",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
