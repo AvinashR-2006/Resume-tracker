@@ -121,7 +121,7 @@ function AuthScreen({ onAuthenticated }) {
 function HomeTab({ state, refresh }) {
   const score = state.score?.totalScore || 0;
   const focusTasks = useMemo(() => {
-    const pending = state.tasks.filter((task) => !task.completedToday);
+    const pending = (state.tasks || []).filter((task) => !task.completedToday);
     const sourcePriority = {
       manual: 0,
       ai: 1,
@@ -230,8 +230,7 @@ function TasksTab({ state, refresh }) {
       <section>
         <h2 className="mb-3 text-xl font-bold">My Custom Tasks</h2>
         <div className="space-y-3">
-          {state.tasks.filter((task) => task.source === "manual" || task.source === "resume_action" || task.source === "ai").map((task) => (
-            <TaskCard
+          {(state.tasks || []).filter((task) => task.source === "manual" || task.source === "resume_action" || task.source === "ai").map((task) => (            <TaskCard
               key={task.id}
               task={task}
               onClick={task.source === "manual" ? () => {
